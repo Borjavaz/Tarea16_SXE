@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <data>
+
+    <record id="partner_chinese_stats.form" model="ir.ui.view">
+        <field name="name">partner_chinese_satats form</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Signo Chino">
+                    <group>
+                        <field name="f_nac" string="Fecha de Nacimiento"/>
+                        <field name="edad" string="Edad"/>
+                        <field name="signo_chino" string="Signo del Horoscopo Chino"/>
+                    </group>
+                </page>
+                <page string="Fidelización de Clientes">
+                    <group>
+                        <field name="codigo_socio" string="Codigo de Socio"/>
+                        <field name="nivel_fidelidad" string="Nivel de Fidelidad"/>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="partner_chinese_stats.list" model="ir.ui.view">
+        <field name="name">partner_chinese_stats list</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//list//field[@name='complete_name']" position="after">
+                <field name="signo_chino" string="Signo Chino"/>
+                <field name="nivel_fidelidad" string="Nivel de Fidelidad"
+                       decoration-info="nivel_fidelidad == 'Premium' or nivel_fidelidad == 'Gold'"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="partner_chinese_stats.kanban" model="ir.ui.view">
+        <field name="name">partner_chinese_stats kanban</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.res_partner_kanban_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@class='mb-1']/field[@name='display_name']" position="after">
+                <br/>
+                    <field name="signo_chino"/>
+                <br/>
+                    <strong><field name="codigo_socio"/></strong>
+            </xpath>
+        </field>
+    </record>
+  </data>
+</odoo>
